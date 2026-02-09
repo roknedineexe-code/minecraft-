@@ -1,0 +1,14 @@
+{
+  "name": "mc-afk-bot",
+  "version": "1.0.0",
+  "description": "Minecraft AFK bot with web control panel",
+  "main": "web.js",
+  "scripts": {
+    "start": "node web.js"
+  },
+  "dependencies": {
+    "express": "^5.2.1",
+    "mineflayer": "^4.34.0",
+    "socket.io": "^4.8.3"
+  }
+}

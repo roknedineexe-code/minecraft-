@@ -1,0 +1,49 @@
+﻿<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <title>MC AFK Bot</title>
+  <style>
+    body { font-family: Arial, sans-serif; margin: 20px; }
+    input, button { margin: 5px 0; padding: 8px; width: 100%; }
+    pre { background: #000; color: #0f0; padding: 10px; height: 300px; overflow-y: scroll; }
+  </style>
+</head>
+<body>
+
+  <h2>Minecraft AFK Bot</h2>
+
+  <input id="host" placeholder="Server IP/Host" value="lifesealGAME.aternos.me">
+  <input id="port" placeholder="Port" value="44925">
+  <input id="username" placeholder="Bot Username (no spaces)">
+  <button onclick="startBot()">Start Bot</button>
+  <button onclick="stopBot()">Stop Bot</button>
+
+  <h3>Console</h3>
+  <pre id="console"></pre>
+
+  <script src="/socket.io/socket.io.js"></script>
+  <script>
+    const socket = io();
+    const consoleBox = document.getElementById('console');
+
+    socket.on('log', msg => {
+      consoleBox.textContent += msg + "\n";
+      consoleBox.scrollTop = consoleBox.scrollHeight;
+    });
+
+    function startBot() {
+      socket.emit('start', {
+        host: document.getElementById('host').value,
+        port: parseInt(document.getElementById('port').value),
+        username: document.getElementById('username').value.trim()
+      });
+    }
+
+    function stopBot() {
+      socket.emit('stop');
+    }
+  </script>
+
+</body>
+</html>
